@@ -15,5 +15,6 @@
         <property name="hibernate.format_sql">true</property>
 
         <mapping class="cesur.dam.g1.models.Equipo"/>
+        <mapping class="cesur.dam.g1.models.Compra"/>
     </session-factory>
 </hibernate-configuration>
