@@ -23,5 +23,4 @@ public class Equipo {
     @Column(name = "disponible")
     private Boolean disponible;
 
-
 }
