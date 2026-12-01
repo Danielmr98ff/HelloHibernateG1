@@ -98,4 +98,20 @@ public class EquipoRepository implements Repository<Equipo,Long> {
                 .uniqueResultOptional();
     }
 
+    /**
+     * Recupera las categorías distintas de todos los equipos.
+     *
+     * <p>Ejecuta la consulta HQL {@code SELECT DISTINCT e.categoria FROM Equipo e}.
+     * La lista devuelta puede contener {@code null} si algún equipo no tiene
+     * categoría. Requiere una transacción activa gestionada fuera del
+     * repositorio.</p>
+     *
+     * @return lista (posiblemente vacía) con las categorías únicas
+     */
+    public List<String> distinctCategoria(){
+        return this.sessionFactory.getCurrentSession()
+                .createQuery("SELECT DISTINCT e.categoria FROM Equipo e", String.class)
+                .getResultList();
+    }
+
 }
