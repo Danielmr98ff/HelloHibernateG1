@@ -6,6 +6,9 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 
+import java.security.InvalidParameterException;
+import java.util.List;
+
 /**
  * Servicio de negocio para la gestión de {@link Equipo}.
  *
@@ -116,5 +119,17 @@ public class EquipoService {
             }
             throw ex;
         }
+    }
+
+
+    public List<Equipo> H1EquiposDisponiblesPorCategoria(String cat){
+        if(cat==null || cat.isBlank()){
+            throw new IllegalArgumentException("categoria vacia");
+        }
+        Session session = sf.getCurrentSession();
+        Transaction tx = session.beginTransaction();
+        List<Equipo> equiposDisponibles = eRepo.findDisponibleByCategoria(cat);
+        tx.commit();
+        return equiposDisponibles;
     }
 }

@@ -114,4 +114,25 @@ public class EquipoRepository implements Repository<Equipo,Long> {
                 .getResultList();
     }
 
+    /**
+     * Busca equipos disponibles de una categoría concreta.
+     *
+     * <p>Filtra los equipos con {@code disponible = true} cuya categoría
+     * coincida sin distinguir mayúsculas/minúsculas. Usa una consulta
+     * parametrizada para evitar inyección HQL. Requiere una transacción activa
+     * gestionada fuera del repositorio.</p>
+     *
+     * @param categoria categoría a buscar
+     * @return lista (posiblemente vacía) con los equipos disponibles de esa
+     *         categoría; vacía si no hay coincidencias o si {@code categoria}
+     *         es {@code null}
+     */
+    public List<Equipo> findDisponibleByCategoria(String categoria){
+        return this.sessionFactory.getCurrentSession()
+                .createQuery(
+                        "FROM Equipo e WHERE e.disponible = true AND lower(e.categoria) = lower(:categoria) ORDER BY e.nombre ASC",
+                        Equipo.class)
+                .setParameter("categoria", categoria)
+                .getResultList();
+    }
 }
